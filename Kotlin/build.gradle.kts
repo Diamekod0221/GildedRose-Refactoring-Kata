@@ -12,7 +12,7 @@ repositories {
 
 java {
 	toolchain {
-		languageVersion = JavaLanguageVersion.of(8)
+		languageVersion = JavaLanguageVersion.of(21)
 	}
 }
 
@@ -20,21 +20,10 @@ dependencies {
 	implementation(kotlin("stdlib"))
 	testImplementation(kotlin("test"))
 	testImplementation("org.junit.jupiter:junit-jupiter:5.12.2")
+	testImplementation("io.kotest:kotest-runner-junit5:5.9.1")
+	testImplementation("io.kotest:kotest-assertions-core:5.9.1")
 }
 
 tasks.test {
 	useJUnitPlatform()
-}
-
-tasks.register<JavaExec>("texttest") {
-	description = "Allow you to run text-based approval tests with texttest"
-	group = JavaBasePlugin.BUILD_TASK_NAME
-	mainClass.set("com.gildedrose.TexttestFixtureKt")
-	classpath = sourceSets["test"].runtimeClasspath
-	args("30")
-}
-
-
-application {
-	mainClass.set("com.gildedrose.TexttestFixtureKt")
 }
