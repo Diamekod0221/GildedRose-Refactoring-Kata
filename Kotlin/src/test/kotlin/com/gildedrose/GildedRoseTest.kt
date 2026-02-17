@@ -12,8 +12,8 @@ class GildedRoseTest : BehaviorSpec({
             app.updateQuality()
 
             then("quality should decrease by 1") {
-                items[0].quality shouldBe 19
-                items[0].sellIn shouldBe 9
+                app.items[0].quality shouldBe 19
+                app.items[0].sellIn shouldBe 9
             }
         }
 
@@ -23,8 +23,8 @@ class GildedRoseTest : BehaviorSpec({
             app.updateQuality()
 
             then("quality should decrease by 2") {
-                items[0].quality shouldBe 18
-                items[0].sellIn shouldBe -1
+                app.items[0].quality shouldBe 18
+                app.items[0].sellIn shouldBe -1
             }
         }
 
@@ -34,7 +34,7 @@ class GildedRoseTest : BehaviorSpec({
             app.updateQuality()
 
             then("quality should never go negative") {
-                items[0].quality shouldBe 0
+                app.items[0].quality shouldBe 0
             }
         }
 
@@ -44,8 +44,8 @@ class GildedRoseTest : BehaviorSpec({
             repeat(10) { app.updateQuality() }
 
             then("quality should degrade to 0") {
-                items[0].quality shouldBe 0
-                items[0].sellIn shouldBe -5
+                app.items[0].quality shouldBe 0
+                app.items[0].sellIn shouldBe -5
             }
         }
     }
@@ -57,8 +57,8 @@ class GildedRoseTest : BehaviorSpec({
             app.updateQuality()
 
             then("quality should increase by 1") {
-                items[0].quality shouldBe 21
-                items[0].sellIn shouldBe 9
+                app.items[0].quality shouldBe 21
+                app.items[0].sellIn shouldBe 9
             }
         }
 
@@ -68,7 +68,7 @@ class GildedRoseTest : BehaviorSpec({
             app.updateQuality()
 
             then("quality should cap at 50") {
-                items[0].quality shouldBe 50
+                app.items[0].quality shouldBe 50
             }
         }
 
@@ -78,8 +78,8 @@ class GildedRoseTest : BehaviorSpec({
             repeat(10) { app.updateQuality() }
 
             then("quality should continue increasing") {
-                items[0].quality shouldBe 25
-                items[0].sellIn shouldBe -5
+                app.items[0].quality shouldBe 25
+                app.items[0].sellIn shouldBe -5
             }
         }
     }
@@ -91,8 +91,8 @@ class GildedRoseTest : BehaviorSpec({
             app.updateQuality()
 
             then("quality and sellIn should never change") {
-                items[0].quality shouldBe 80
-                items[0].sellIn shouldBe 10
+                app.items[0].quality shouldBe 80
+                app.items[0].sellIn shouldBe 10
             }
         }
     }
@@ -104,8 +104,8 @@ class GildedRoseTest : BehaviorSpec({
             app.updateQuality()
 
             then("quality should increase by 1") {
-                items[0].quality shouldBe 21
-                items[0].sellIn shouldBe 10
+                app.items[0].quality shouldBe 21
+                app.items[0].sellIn shouldBe 10
             }
         }
 
@@ -115,8 +115,8 @@ class GildedRoseTest : BehaviorSpec({
             app.updateQuality()
 
             then("quality should increase by 2") {
-                items[0].quality shouldBe 22
-                items[0].sellIn shouldBe 6
+                app.items[0].quality shouldBe 22
+                app.items[0].sellIn shouldBe 6
             }
         }
 
@@ -126,8 +126,8 @@ class GildedRoseTest : BehaviorSpec({
             app.updateQuality()
 
             then("quality should increase by 3") {
-                items[0].quality shouldBe 23
-                items[0].sellIn shouldBe 4
+                app.items[0].quality shouldBe 23
+                app.items[0].sellIn shouldBe 4
             }
         }
 
@@ -137,8 +137,8 @@ class GildedRoseTest : BehaviorSpec({
             app.updateQuality()
 
             then("quality should drop to 0") {
-                items[0].quality shouldBe 0
-                items[0].sellIn shouldBe -1
+                app.items[0].quality shouldBe 0
+                app.items[0].sellIn shouldBe -1
             }
         }
 
@@ -148,7 +148,7 @@ class GildedRoseTest : BehaviorSpec({
             app.updateQuality()
 
             then("quality should cap at 50") {
-                items[0].quality shouldBe 50
+                app.items[0].quality shouldBe 50
             }
         }
 
@@ -158,8 +158,8 @@ class GildedRoseTest : BehaviorSpec({
             repeat(16) { app.updateQuality() }
 
             then("quality should end at 0 after concert") {
-                items[0].quality shouldBe 0
-                items[0].sellIn shouldBe -1
+                app.items[0].quality shouldBe 0
+                app.items[0].sellIn shouldBe -1
             }
         }
     }
@@ -171,8 +171,8 @@ class GildedRoseTest : BehaviorSpec({
             app.updateQuality()
 
             then("quality should decrease by 2") {
-                items[0].sellIn shouldBe 9
-                items[0].quality shouldBe 18
+                app.items[0].sellIn shouldBe 9
+                app.items[0].quality shouldBe 18
             }
         }
 
@@ -182,8 +182,8 @@ class GildedRoseTest : BehaviorSpec({
             app.updateQuality()
 
             then("quality should decrease by 4") {
-                items[0].sellIn shouldBe -1
-                items[0].quality shouldBe 16
+                app.items[0].sellIn shouldBe -1
+                app.items[0].quality shouldBe 16
             }
         }
 
@@ -193,7 +193,7 @@ class GildedRoseTest : BehaviorSpec({
             repeat(3) { app.updateQuality() }
 
             then("quality should never go negative") {
-                items[0].quality shouldBe 0
+                app.items[0].quality shouldBe 0
             }
         }
 
@@ -203,8 +203,8 @@ class GildedRoseTest : BehaviorSpec({
             repeat(5) { app.updateQuality() }
 
             then("quality should degrade twice as fast as normal") {
-                items[0].quality shouldBe 10
-                items[0].sellIn shouldBe 5
+                app.items[0].quality shouldBe 10
+                app.items[0].sellIn shouldBe 5
             }
         }
     }
@@ -221,17 +221,17 @@ class GildedRoseTest : BehaviorSpec({
             app.updateQuality()
 
             then("each item should update independently") {
-                items[0].quality shouldBe 9
-                items[0].sellIn shouldBe 4
+                app.items[0].quality shouldBe 9
+                app.items[0].sellIn shouldBe 4
 
-                items[1].quality shouldBe 11
-                items[1].sellIn shouldBe 4
+                app.items[1].quality shouldBe 11
+                app.items[1].sellIn shouldBe 4
 
-                items[2].quality shouldBe 80
-                items[2].sellIn shouldBe 5
+                app.items[2].quality shouldBe 80
+                app.items[2].sellIn shouldBe 5
 
-                items[3].quality shouldBe 13
-                items[3].sellIn shouldBe 4
+                app.items[3].quality shouldBe 13
+                app.items[3].sellIn shouldBe 4
             }
         }
     }
