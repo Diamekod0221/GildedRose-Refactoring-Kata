@@ -10,6 +10,6 @@ class GildedRose {
     }
 
     public void updateQuality(){
-         items = Arrays.stream(items).map(item -> UpdatableItem.from(item).update()).map(UpdatableItem::item).toArray(Item[]::new);
+         items = Arrays.stream(items).map(item -> UpdatableItem.from(item).update().item()).toArray(Item[]::new);
     }
 }

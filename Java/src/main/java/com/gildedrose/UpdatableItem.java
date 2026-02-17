@@ -84,7 +84,7 @@ record Conjured(Item item) implements UpdatableItem {
         return new Conjured(new Item(item.name, newSellIn, newQuality));
     }
 
-    public int degradeAmount(int sellIn) {
+    private static int degradeAmount(int sellIn) {
         return Normal.degradeAmount(sellIn)*2;
     }
 }
